@@ -1,9 +1,8 @@
 """
 Plot the results of scripts/studies/cont_v_discont.py.
 
-Reads every checkpoints/cont_v_discont_<loss>_<problem>_<D>_<timestamp>/ run
-(the newest one if a combination was run more than once), uses the D = 1 runs,
-and makes three figures in figures/cont_v_discont/:
+Reads the runs in the newest checkpoints/cont_v_discont_<timestamp>/ study
+folder, uses the D = 1 runs, and makes three figures in figures/cont_v_discont/:
 
   error_histories.pdf  relative L2 and H1 error against epoch, Ritz vs PINN,
                        continuous (left) and discontinuous (right) source
@@ -22,7 +21,6 @@ The exact solution of the discontinuous problem is defined in the study script
 """
 
 import importlib.util
-import json
 
 import jax
 import jax.numpy as jnp
@@ -30,7 +28,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from ritz_vs_pinn.config import MMS_FUNCTIONS, PATHS
-from ritz_vs_pinn.model_saving import HPARAMS_FILE, history_unpack, model_unpack
+from ritz_vs_pinn.model_saving import history_unpack, latest_study, model_unpack, study_runs
 from ritz_vs_pinn.plotting import plots, style
 from ritz_vs_pinn.plotting.plots import Curve
 
@@ -58,12 +56,10 @@ def load_study_module():
     return module
 
 
-def load_runs(problems):
-    """{problem: {method: {"run": Path, "L2": array, "H1": array}}}, newest run each."""
+def load_runs(study, problems):
+    """{problem: {method: {"run": Path, "L2": array, "H1": array}}} from the study folder."""
     runs = {p: {} for p in problems}
-    for run in sorted(PATHS.checkpoints.glob(f"{STUDY}_*")):  # timestamps sort by date
-        with open(run / HPARAMS_FILE) as f:
-            hp = json.load(f)
+    for run, hp in study_runs(study):
         if hp["dimension"] != D:
             continue
         problem = next((p for p, name in problems.items() if name == hp["mms_functions"]), None)
@@ -74,11 +70,13 @@ def load_runs(problems):
         if L2 is None or H1 is None:
             print(f"Skipping {run.name}: no error history saved")
             continue
+        if hp["loss"] in runs[problem]:
+            raise ValueError(f"Two {hp['loss']}/{problem} runs with D={D} in {study}")
         runs[problem][hp["loss"]] = {"run": run, "L2": L2, "H1": H1}
 
     missing = [f"{m}/{p}" for p in problems for m in METHODS if m not in runs[p]]
     if missing:
-        raise FileNotFoundError(f"No D={D} {STUDY} runs for: {', '.join(missing)}")
+        raise FileNotFoundError(f"No D={D} runs in {study} for: {', '.join(missing)}")
     return runs
 
 
@@ -191,7 +189,9 @@ def main():
     study = load_study_module()
     problems = study.PROBLEMS  # {"cont": "general_sinus_sum", "discont": "discontinuous_indicator"}
 
-    runs = load_runs(problems)
+    study_folder = latest_study(STUDY)
+    print(f"Study: {study_folder.name}")
+    runs = load_runs(study_folder, problems)
     for p in runs:
         for m in METHODS:
             print(f"{p:8s} {m}: {runs[p][m]['run'].name}")

@@ -25,7 +25,7 @@ add the entry to config.py.
 
 import jax.numpy as jnp
 
-from ritz_vs_pinn.config import MMS_FUNCTIONS
+from ritz_vs_pinn.config import MMS_FUNCTIONS, study_dir
 from ritz_vs_pinn.model_saving import history_store, model_store
 from ritz_vs_pinn.training import optimize
 
@@ -83,6 +83,8 @@ base_hyper_params = {
 
 
 def main():
+    # One folder per invocation: checkpoints/cont_v_discont_<timestamp>/<method>_<problem>_D<D>/
+    study = study_dir(STUDY)
     for D in DIMENSIONS:
         for problem, mms_name in PROBLEMS.items():
             for method in METHODS:
@@ -94,7 +96,7 @@ def main():
 
                 print(f"{STUDY}: {method}, {problem}, D={D}")
                 trained, history = optimize(hyper_params)
-                run_path = model_store(f"{STUDY}_{method}_{problem}_{D}", trained, hyper_params)
+                run_path = model_store(f"{method}_{problem}_D{D}", trained, hyper_params, parent=study)
                 history_store(
                     loss=history["loss"],
                     H1_error=history["H1_error"],
