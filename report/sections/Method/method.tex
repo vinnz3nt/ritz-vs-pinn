@@ -1,4 +1,27 @@
 \blabla{In this section we will introduce the two main methods
   investigated} \DO{Remember to introduce the contents of all
   sections, if however short.}  Please consider to select a better
-section heading than ``methods'' which is rather generic!
+section heading than ``methods'' which is rather generic! 
+
+In this section we introduce the main methods investigated in this report.As explained in the introduction, 
+the focus of the report is to compare the performance between the Deep Ritz method and the PINN:s when solving high dimensional PDE:s.
+In this report we only work with the Poison equation, with Dirichlet boundary conditions. The process of approximating the solution
+of the PDE is done by training a neural network that minimizes the loss function. There for the first task to complete is to define the
+loss functions of the two methods, which is done using the JAX library. For the purpose of conserving memory, the loss function integrals
+are approximated using Monte Carlo integration. This is important because the loss function is evaluated every epoch during training.
+The monte carlo sampling is performed by spliting the samples into two parts, one sampling for the interior points and one for the boundary points.
+For the interior points, the samples are drawn for a uniform distribution over the hypercube, where the bounds of the domain are restricted to
+somewhere close to the boundary to ensure that the samples are inside the domain. The boundary points are sampled by first 
+randomly picking on side of hypercube, such that atleast one coordiante of is on the boundary, and then taking one point form that side. 
+Then the process is repeated several thousand times. With the loss functions and the sampling defined the next step was chose of problem,
+because the report is focuses on the performance of these two methods, the focus is mainly on the solving Manufactured solutions. Which is simply
+choosing a solution to the Poisson equation and then deriving the corresponding source term och boundary conditions. This is done because then
+it is possible to directly measure the error of the solutions and compare the performance of the two methods. The two main error measurements used in
+this project is the relative $L2$ and $H1$ error. These error measurements where used both to track the error during training and 
+to compare the final results of the two methods. The relative $L2$ and $H1$ error are defined as the L2 respectively H1 norm of
+the error between the predicted solution and the exact solution, diveded by the $L2$ respectively $H1$ norm of the exact solution.
+
+Furthermore, the report studies the memory usage of the standard finite difference method when solving the Poisson equation. The 
+reason was to motivate the usage of monte carlo integration. To study the memory usage, the peak memory usage was measured when defining the second order
+derivative operator in for different number of dimension and grid points. This was done for different dimensions and then the gird points where increased
+until the peak memory usage was became high and the program crashed. Then the max usage before crash was stored for analysis and plotting. 
