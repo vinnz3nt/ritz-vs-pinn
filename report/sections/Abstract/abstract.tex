@@ -1,0 +1,15 @@
+In this report, we investigate the performance of Deep Ritz and PINNs in solving high-dimensional partial differential equations. Both Deep Ritz
+and PINNs are neural network-based methods, where the neural network try to minimze the loss function of the respective method.
+To measure the performance of these methods, we measured the relative $L^2$ and $H^1$ errors. The results indicate that PINNs outperform Deep Ritz,
+but the this at the cost of computational time as it was observed that PINNs required significantly more time to converge compared to Deep Ritz.
+Therefore the choice between Deep Ritz and PINNs depend on the specific requirments of the problem, if accuracy is more important than PINNs is the prefrable choice,
+but if compute is limited than Deep Ritz would be the better choice. 
+
+% \DO{Explain the general problem and context. Focus a bit on what you
+% did and what the general outcome and conclusion was. Use a formal
+% language.}
+
+% \DONT{Avoid informal language: no use of \emph{don't}, \emph{isn't}
+% etc. Never pick variables from your setting and insert into the
+% abstract. Avoid references unless you have very good reasons. Do
+% not use acronyms without defining them.}
