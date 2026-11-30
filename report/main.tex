@@ -3,7 +3,7 @@
 \usepackage{amsmath,amsthm,amssymb}
 \usepackage{enumitem}
 \usepackage[latin1]{inputenc}
-\usepackage[swedish,english]{babel}
+\usepackage[english]{babel}
 \usepackage[pdftex]{graphicx}
 \usepackage{xcolor}
 \usepackage[pdftitle={The PDF title}, % *** edit
@@ -95,12 +95,12 @@ anchorcolor=red]{hyperref}
 
 \selectlanguage{english}
 
-\titel{Project in Computational Science Report Template} % *** edit
+\titel{Deep Ritz vs. PINNs for High-DimensionalStationary PDEs} % *** edit
 %\undertitel{Subtitle (if needed)} % (only if needed!) *** edit
 
 \marginaltext{PROJECT REPORT}
 
-\forfattare{Stefan Engblom, Author Two, Author Three} % *** edit
+\forfattare{Vincent Dahlberg, Albin Roos Isaksson} % *** edit
 % generally use the stile "Surname Familyname" (+initials if you so
 % prefer)
 
@@ -111,19 +111,9 @@ anchorcolor=red]{hyperref}
 \itkompendium
 
 \begin{abstract} % *** edit
-  This is the abstract of the report. An abstract is a short focused
-  summary of what you have done. It is important that it can be
-  understood in itself. A good abstract attracts a reader!
-
-  \DO{Explain the general problem and context. Focus a bit on what you
-    did and what the general outcome and conclusion was. Use a formal
-    language.}
-
-  \DONT{Avoid informal language: no use of \emph{don't}, \emph{isn't}
-    etc. Never pick variables from your setting and insert into the
-    abstract. Avoid references unless you have very good reasons. Do
-    not use acronyms without defining them.}
+\input{sections/Abstract/abstract}
 \end{abstract}
+
 
 \clearpage
 
@@ -176,8 +166,13 @@ anchorcolor=red]{hyperref}
 
 \section{Results}
 \label{sec:results}
-
 \input{sections/Results/results}
+
+\subsection{Scaling study}
+\input{sections/Results/scaling_study.tex}
+
+\subsection{Beta Study}
+\input{sections/Results/beta_study.tex}
 
 \subsection{Figures}
 
