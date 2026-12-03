@@ -75,8 +75,8 @@ GRID = "#e4e3df"           # recessive grid lines
 CATEGORICAL = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100"]
 
 METHOD_STYLES: dict[str, dict] = {
-    "ritz":  {"color": CATEGORICAL[0], "marker": "o", "linestyle": "-"},
-    "pinn":  {"color": CATEGORICAL[1], "marker": "s", "linestyle": "-"},
+    "ritz":  {"color": CATEGORICAL[0], "marker": "o", "linestyle": "-", "markerfacecolor": "none"},
+    "pinn":  {"color": CATEGORICAL[1], "marker": "s", "linestyle": "-", "markerfacecolor": "none"},
     "exact": {"color": INK,            "marker": "",  "linestyle": "--"},
 }
 
@@ -157,6 +157,8 @@ def apply_style(usetex: bool = False) -> None:
         "lines.markersize": 5,
         "axes.prop_cycle": cycler(color=CATEGORICAL),
         "legend.frameon": False,
+        "lines.markeredgewidth": 0.8,
+        "lines.markerfacecolor": "none",
 
         # Layout and output
         "figure.constrained_layout.use": True,
