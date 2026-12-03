@@ -13,7 +13,7 @@ from ritz_vs_pinn.training import optimize
 STUDY = "varying_beta_study"
 
 DIMS = [2, 10, 50, 100]
-BETA = [1, 10, 100, 1000, 10_000]
+BETA = [1, 10, 100, 1000, 10_000]   
 METHODS = ('ritz','pinn')
 N_runs = 5
 N = 1024
