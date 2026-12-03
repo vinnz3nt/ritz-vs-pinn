@@ -20,7 +20,7 @@ The sacrifise of formulating the optimisation problem as a deep learning problem
 \end{equation}
 or in a deep learning setting where monte carlo integration is used, 
 \begin{equation}
-    L(u_\theta) = \frac{1}{N_I}\sum^{N_I}_{i=0}\(\frac{1}{2}|\nabla u_\theta (x_i)|^2 + u_\theta(x_i)f(x_i)\) + \frac{\beta}{N_B}\sum_{i=0}^{N_B}\(u_\theta(\tilde x_i)-g(\tilde x_i)\),
+    L(u_\theta) = \frac{1}{N_I}\sum^{N_I}_{i=0}\left(\frac{1}{2}|\nabla u_\theta (x_i)|^2 + u_\theta(x_i)f(x_i)\right) + \frac{\beta}{N_B}\sum_{i=0}^{N_B}\left(u_\theta(\tilde x_i)-g(\tilde x_i)\right),
     \label{eq: deep ritz loss}
 \end{equation}
 where $x_i$ are sampled from $\Omega$ and $\tilde x_i$ are sampled from $\delta \Omega$.
