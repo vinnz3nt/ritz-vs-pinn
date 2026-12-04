@@ -30,6 +30,7 @@ H1_ERROR_FILE = "H1_error.npy"
 L2_ERROR_FILE = "L2_error.npy"
 LOSS_FILE = "loss.npy"
 METRICS_FILE = "metrics.csv"
+TIME_FILE = "itr_time.npy"
 
 # Matches the timestamp config.study_dir appends to a study name
 _TIMESTAMP = r"\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}"
@@ -78,13 +79,15 @@ def model_unpack(run):
     return eqx.tree_deserialise_leaves(path / MODEL_FILE, model_temp)
 
 
-def history_store(loss, H1_error, L2_error, run):
+def history_store(loss, H1_error, L2_error, run, time):
     if loss is not None:
         np.save(run / LOSS_FILE, loss)
     if H1_error is not None:
         np.save(run / H1_ERROR_FILE, H1_error)
     if L2_error is not None:
         np.save(run / L2_ERROR_FILE, L2_error)
+    if time is not None:
+        np.save(run / TIME_FILE, time)
     print(f"Saved in {run}")
 
 

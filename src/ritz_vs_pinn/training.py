@@ -6,12 +6,13 @@ from ritz_vs_pinn.models import build_network
 from ritz_vs_pinn.point_sampler import boundary_sampler, interior_sampler, boundary_sobol,interior_sobol
 from ritz_vs_pinn.config import OPTIMIZERS, LOSS, ACTIVATIONS, MMS_FUNCTIONS,KEYS
 from ritz_vs_pinn.norm_error import relative_L2_error, relative_H1_error
+from time import perf_counter as pc
 
 import numpy as np
 import jax.numpy as jnp
 from scipy.stats import qmc
 from ritz_vs_pinn.point_sampler import key_to_seed
-
+import jax
 @eqx.filter_jit
 def make_step(network, state, loss_fn, optimizer, mms_functions, weight, N_interior, N_boundary, D, rnd_key, DIRAC = False):
     k_int, k_bnd = jxr.split(rnd_key)
@@ -58,7 +59,7 @@ def evaluate_errors(network, exact_u, N_interior, N_boundary, D, rnd_key, DIRAC 
     H1_error = relative_H1_error(network, exact_u, samps_int, samps_bnd)
     return L2_error, H1_error
 
-def optimize(hyper_params, DIRAC = False):
+def optimize(hyper_params, DIRAC = False, TIME = False):
     network = build_network(hyper_params)
     optimizer = OPTIMIZERS[hyper_params["optimizer"]](*hyper_params["opt_args"])
     opt_state = optimizer.init(eqx.filter(network, eqx.is_array))
@@ -66,11 +67,13 @@ def optimize(hyper_params, DIRAC = False):
     loss_history = []
     H1_history = []
     L2_history = []
+    time = [0.0]
     exact_u = MMS_FUNCTIONS[hyper_params['mms_functions']]['u']
     pbar = tqdm(range(hyper_params["n_epochs"]), desc="Training")
     rnd_key = KEYS.get(hyper_params['keyword'])
     for epoch in pbar:
         rnd_key, step_key = jxr.split(rnd_key)
+        start = pc()
         network, opt_state, loss = make_step(
             network = network, 
             state = opt_state, 
@@ -84,6 +87,10 @@ def optimize(hyper_params, DIRAC = False):
             rnd_key=step_key,
             DIRAC=DIRAC
         )
+        if TIME:
+            jax.block_until_ready((network, opt_state, loss))
+            end = pc()
+            time.append(time[-1] + (end-start))
         pbar.set_postfix(loss=f"{loss:.4f}")
         N_interior, N_boundary  = hyper_params["n_interior"], hyper_params["n_boundary"]
         D = hyper_params["dimension"]
@@ -92,6 +99,8 @@ def optimize(hyper_params, DIRAC = False):
         H1_history.append(H1_error)
         loss_history.append(loss)
     history = {'loss':loss_history, 'L2_error':L2_history, 'H1_error':H1_history}
+    if TIME:
+        return network, history, time[1:]
     return network, history
 
 def optimize_sobol(hyper_params, DIRAC = False):
