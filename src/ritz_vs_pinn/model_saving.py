@@ -48,7 +48,7 @@ def _resolve(run) -> Path:
 # Single runs
 # ---------------------------------------------------------------------------
 
-def model_store(name, model, hyper_params, timestamp=True, parent=None) -> Path:
+def model_store(name, model, hyper_params, timestamp=True, parent=None, save_model=True) -> Path:
     """Save a model and its hyperparameters.
 
     With `parent` (a study folder from config.study_dir) the run goes in
@@ -60,7 +60,9 @@ def model_store(name, model, hyper_params, timestamp=True, parent=None) -> Path:
         path.mkdir(parents=True, exist_ok=False)  # refuse to overwrite an existing run
     else:
         path = run_dir(name, timestamp)
-    eqx.tree_serialise_leaves(path / MODEL_FILE, model)
+    if save_model:
+        eqx.tree_serialise_leaves(path / MODEL_FILE, model)
+
 
     with open(path / HPARAMS_FILE, "w") as f:
         json.dump(hyper_params, f, indent=2)
@@ -72,6 +74,9 @@ def model_unpack(run):
     """`run` can be a path relative to checkpoints/ or a full path."""
     path = _resolve(run)
 
+    model_file = path / MODEL_FILE    
+    if not model_file.exists():
+        raise FileNotFoundError(f"{path} has no {MODEL_FILE} (stored with save_model=False?)")
     with open(path / HPARAMS_FILE) as f:
         hyper_params = json.load(f)
     model_temp = build_network(hyper_params)
@@ -79,7 +84,7 @@ def model_unpack(run):
     return eqx.tree_deserialise_leaves(path / MODEL_FILE, model_temp)
 
 
-def history_store(loss, H1_error, L2_error, run, time):
+def history_store(loss, H1_error, L2_error, run, time=None):
     if loss is not None:
         np.save(run / LOSS_FILE, loss)
     if H1_error is not None:
@@ -91,7 +96,7 @@ def history_store(loss, H1_error, L2_error, run, time):
     print(f"Saved in {run}")
 
 
-def history_unpack(run):
+def history_unpack(run, with_time=False):
     """Load the training history saved by `history_store`.
 
     `run` can be a path relative to checkpoints/ or a full path.
@@ -106,8 +111,12 @@ def history_unpack(run):
     loss = _load(LOSS_FILE)
     H1_error = _load(H1_ERROR_FILE)
     L2_error = _load(L2_ERROR_FILE)
+    time = _load(TIME_FILE)
+    if with_time:
+        return loss, H1_error, L2_error, time
+    else:
+        return loss, H1_error, L2_error
 
-    return loss, H1_error, L2_error
 
 
 def latest_run(name) -> Path:
