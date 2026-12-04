@@ -20,6 +20,7 @@ of t = 0.
 import matplotlib.pyplot as plt
 import numpy as np
 
+from ritz_vs_pinn.config import PATHS
 from ritz_vs_pinn.model_saving import history_unpack, latest_study, study_runs
 from ritz_vs_pinn.plotting import plots, style
 
@@ -84,6 +85,8 @@ def main():
     print(f"Study: {study.name}")
     runs = load_runs(study)
 
+    out = PATHS.figures / FIGURE_DIR
+    out.mkdir(parents=True, exist_ok=True)
     for key in METRICS:
         fig = plot_error_vs_time(runs, key)
         path = style.save(fig, f"{FIGURE_DIR}/{key}_vs_time", final=False)
