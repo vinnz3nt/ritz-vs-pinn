@@ -3,8 +3,8 @@ Multiple studies where performed to examine the behaviour of NN-based PDE solver
 As aforementioned in (INSERT SEC REF) the boundary conditions were enforced weakly by a penalty term with coefficient $\beta$. 
 A study was performed to investigate how the penalty coefficient affects the training for different dimensions.
 The study swept over values of $\beta$ logarithmically ranging from $10^0$ to $10^4$, each explored for dimensions $d=2,10,50,100$. 
-As the sample points were initialized randomly from a uniform distribution the results where averaged over five runs to mitigate the stochastic variability of the results. 
-The remaining hyperparameters remained constant throughout the study to produce a fair and comparable result.
+As the sample points were randomly initialized from a uniform distribution the results where averaged over five runs to mitigate the stochastic variability of the results. 
+The remaining hyperparameters remained constant throughout the study to produce fair and comparable results.
 The NN-architecture consisted of three hidden layers, each with 64 neurons and the \textit{tanh} activation function. 
 The optimisation was performed with the Adam optimizer with a step size of $10^{-3}$ for 5000 epochs. 
 Each epoch the network saw $N=1024$ new points on both the boundary and the interior. 
