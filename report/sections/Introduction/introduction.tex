@@ -14,6 +14,18 @@ A general PDE in the domain $\Omega$ take the form
 where $\mathcal{D}$ and $\mathcal{B}$ are interior and boundary differential operators, respectively. $f$ is a the forcing function and $g$ is the boundary data. 
 
 Given that it is impractical---in some cases even impossible---to find an analytical solution to the PDE, 
-the common method is to result to numerical solvers. Such numerical methods usually consist of discretizing $\Omega$, $\mathcal L$ and $\mathcal B$, and solving the discretized PDE, $\mat D \vect u = \vect f$ using any viable iterative solver, commonly LU-factorisation is used.
+the common method is to result to numerical solvers. 
+Such numerical methods usually consist of discretizing $\Omega$, $\mathcal L$ and $\mathcal B$, 
+and solving the discretized PDE, $\mat D \vect u = \vect f$ with any viable iterative solver, 
+commonly LU-factorisation is used.
 
- 
+A clear limitation of solving PDEs with mesh-based numerical methods is that they suffer from the \textit{curse of dimensionality}. 
+This means that the number of degrees of freedom (DOFs) of a PDE discretized on a uniform mesh scales according to $n^{d}$, where $n$ is the number of gridpoints in each dimension and $d$ is the dimension. 
+This means that the numerical approach is practically infeasible for higher dimensional PDEs---showing up in fields like quantum mechanics, finance or robotics control where a system might be defined by many interacting variables.  
+To solve these problems could therefore be done by a decrease in $n$, which would require either a higher tolerance for error, or access to massive amounts of computational resources, which would increase costs. 
+It should be noted that these approaches might not even be feasible as $d$ grows really high.
+In this report we are investigating deep learning-based approach to solve high dimensional PDEs by comparing two differene physics informed loss functions. 
+PINNs (physics-informed neural networks) aim to minimize the residual between the LHS and RHS of the PDE itself, and deep Ritz aim to minimize the PDEs corresponding energy functional which is a sufficient condition for solving the PDE where boundary conditions are excluded.
+While the complexity of higher dimensions is still preserved for DL-based methods it allows for mesh free methods like monte carlo integration.
+
+The study aims to investigate the performance, cost and behaviour of these two approach as the dimension grows higher.
