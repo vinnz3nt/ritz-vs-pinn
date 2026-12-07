@@ -24,7 +24,7 @@ This means that the number of degrees of freedom (DOFs) of a PDE discretized on 
 This means that the numerical approach is practically infeasible for higher dimensional PDEs---showing up in fields like quantum mechanics, finance or robotics control where a system might be defined by many interacting variables.  
 To solve these problems could therefore be done by a decrease in $n$, which would require either a higher tolerance for error, or access to massive amounts of computational resources, which would increase costs. 
 It should be noted that these approaches might not even be feasible as $d$ grows really high.
-In this report we are investigating deep learning-based approach to solve high dimensional PDEs by comparing two differene physics informed loss functions. 
+In this report we are investigating deep learning-based approach to solve high dimensional PDEs by comparing two different physics informed loss functions. 
 PINNs (physics-informed neural networks) aim to minimize the residual between the LHS and RHS of the PDE itself, and deep Ritz aim to minimize the PDEs corresponding energy functional which is a sufficient condition for solving the PDE where boundary conditions are excluded.
 While the complexity of higher dimensions is still preserved for DL-based methods it allows for mesh free methods like monte carlo integration.
 
