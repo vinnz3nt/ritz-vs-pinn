@@ -15,13 +15,12 @@ somewhere close to the boundary to ensure that the samples are inside the domain
 randomly selecting one side of the hypercube, and then sampling a point on that side.
 Usually an iteration consists of thousands of such sample points. With the loss functions and the sampling defined the next step was chose of problem,
 because the report is focuses on the performance of these two methods, the focus is mainly on the solving Manufactured solutions. Which is simply
-choosing a solution to the Poisson equation and then deriving the corresponding source term och boundary conditions. This is done because then
-it is possible to directly measure the error of the solutions and compare the performance of the two methods. The two main error measurements used in
+choosing a solution to the Poisson equation and then deriving the corresponding source term and boundary conditions. This is done because it makes it possible to directly measure the error of the solutions and compare the performance of the two methods. The two main error measurements used in
 this project is the relative $L2$ and $H1$ error. These error measurements where used both to track the error during training and 
 to compare the final results of the two methods. The relative $L2$ and $H1$ error are defined as the L2 respectively H1 norm of
 the error between the predicted solution and the exact solution, diveded by the $L2$ respectively $H1$ norm of the exact solution.
 
 Furthermore, the report studies the memory usage of the standard finite difference method when solving the Poisson equation. The 
 reason was to motivate the usage of monte carlo integration. To study the memory usage, the peak memory usage was measured when defining the second order
-derivative operator in for different number of dimension and grid points. This was done for different dimensions and then the gird points where increased
-until the peak memory usage was became high and the program crashed. Then the max usage before crash was stored for analysis and plotting. 
+derivative operator in for different number of dimension and grid points. This was done for different dimensions and then the grid points where increased
+until the peak memory usage became too high and the program crashed. Then the max usage before crash was stored for analysis and plotting. 
