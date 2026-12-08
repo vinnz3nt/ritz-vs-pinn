@@ -1,4 +1,8 @@
 To get a detailed veiw of what happens with the residual and performance as the dimension scales a more fine-grained study was performed.
 The main constraint a study of this scale is the access to computational resources. 
-The run was therefore performed on free-to-access compute units provided by Google via their cloud-based Juptyer Notebook service \textit{Google Colab} (https://colab.research.google.com). 
-During the study we were limited to their free tier which gives access to Google's own \textit{v5e-1 TPU}-nodes and Nvidia's \textit{T4 GPU}-nodes, the latter was chosen for this study.
+The run was therefore performed on free-of-charge compute resources provided by Google via their cloud-based Jupyter Notebook service \textit{Google Colab} \cite{googlecolab}. 
+The study was limited to their free tier which gives access to Google TPU \textit{v5e-1} and NVIDIA \textit{T4 GPU} (16 GB), the latter was chosen for this study which was performed November and December 2026.
+The model architecture was kept constant throughout the entire run, a MLP with three hidden layers of size $100$ and the sigmoid activation function. 
+The run swept $d={1,5,10,15\dots, 150}$ averaging over three different seeds to reduce stochasticity in the results. 
+Each training instance saw $10^4$ epochs each with $2048$ points sampled in the interior and on the boundary. 
+The boundary penalty weight was chosen to be $\beta= 500$ and the learning rate was set to $10^{-3}$. 
