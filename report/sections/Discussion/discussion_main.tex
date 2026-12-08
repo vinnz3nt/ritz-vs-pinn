@@ -13,4 +13,16 @@ These initial results discussed above, are the ground worked need the to move to
 of this project is to investigate the performance of Deep Ritz and PINNs for high dimensional PDEs. To study this, we performed several different scaling studies. In this
 report we present the results from the two most interesting stuides. The first study, see Figure \ref{fig:averageing_N1024}, shows that PINNs outperform Deep Ritz in the error measurements.
 The error diffence between the two methods is significant for smaller dimensions, but as the dimension increase, the gap between shrinks. As seen in the 
-BC penalty study, the Deep Ritz method is not affect as much by the dimension as PINNs.
+BC penalty study, the Deep Ritz method is not affect as much by the dimension as PINNs. Figure \ref{fig:averageing_N1024} is produced for dimensions $d=2,5,10,20,50,100$, this left a lot of room inbetween dimensions. To get a 
+clearer picture of the behavior a larger and more fine-grained study was performed, the result of this granular study is shown in Figure \ref{fig:eurika_training_time/final_error.pdf}. There was a suspicion, based on Figure \ref{fig:averageing_N1024}, that
+Deep Ritz would outperform PINNs for even higher dimensions than $d=100$. In Figure \ref{fig:eurika_training_time/final_error.pdf} it is that in the $L^2$ norm Deep Ritz dipps below PINNs for dimensions $d \approx [50,100]$.
+Howover, Figure \ref{fig:averageing_N1024} and \ref{fig:eurika_training_time/final_error.pdf} contridicts eachothers at $d=100$. This is likely due to the network being initialized differently in the two different runs. 
+Which shows that the initialization of the neural networks effects the result. Both results show averages over five respectively three runs per dimension, which make both studies in there own way "fair".
+Furthermore, past the $100$th dimension, the error for both methods in both measurements tend to increase with similar values. 
+\\ \\
+While running the granular study, the total training time was measured see Figure \ref{eureka_unified/training_time.pdf}. Because the project fokuses on performance, it is necessary to use more 
+compare more than just error measurements. When using neural networks to solve a PDE, it might be beneficial to have a faster method.
+In Figure \ref{fig:eurika_average_training_time} it is clear to see that Deep Ritz is magnitudes faster than PINNs for most dimensions. Remarkably the training time for Deep Ritz does not 
+substantially change over the dimensions. Its stays at around $10$s for all dimensions which is quite impressive when comparing to PINNs, which take several minutes to train at high dimensions. 
+Futhermore, in Figure \ref{fig:H1_elapsed_time} and \ref{fig:L2_elapsed_time} show how the error changes as a function of elapsed training time. Agian reinforce that Deep Ritz is much quicker, but the figures also
+show that Deep Ritz reaches a lower error faster than PINNs for all dimensions execpt $d=1$.
