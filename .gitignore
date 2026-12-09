@@ -11,3 +11,6 @@ src/ritz_vs_pinn/test.py
 checkpoints/*/*.eqx
 checkpoints/*.csv
 checkpoints/*
+
+**/.DS_Store
+src/ritz_vs_pinn/1D_model_test.py
