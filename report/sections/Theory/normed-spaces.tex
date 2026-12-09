@@ -1,11 +1,18 @@
-A normed space is a vector space $V$ over a field $K$ equipped with a map (the norm) $\|\cdot\|: V \to \mathbb{R}$. 
-For $v, u \in V$ and $\lambda \in K$ a norm satisfy the following:
-\begin{enumerate}
-    \item Non-negativity: $\|u\| \geq 0, \quad \forall u \in V$.
-    \item Zero vector: $\|u\| = 0 \Leftrightarrow u = 0$.
-    \item Multiplicative distributivity: $\|\lambda u\| = |\lambda|\|u\|$.
-    \item Triangle inequaltiy: $\|u+v\| \leq \|u\|+\|v\|$.
-\end{enumerate}
-For the context of PDEs and real
+% A normed space is a vector space $V$ over a field $K$ equipped with a map (the norm) $\|\cdot\|: V \to \mathbb{R}$. 
+% For $v, u \in V$ and $\lambda \in K$ a norm satisfy the following:
+% \begin{enumerate}
+%     \item Non-negativity: $\|u\| \geq 0, \quad \forall u \in V$.
+%     \item Zero vector: $\|u\| = 0 \Leftrightarrow u = 0$.
+%     \item Multiplicative distributivity: $\|\lambda u\| = |\lambda|\|u\|$.
+%     \item Triangle inequaltiy: $\|u+v\| \leq \|u\|+\|v\|$.
+% \end{enumerate}
+% For the context of PDEs and real
 
-A frequently used norm in the context of PDEs is the $L^2$-norm, which 
+% A frequently used norm in the context of PDEs is the $L^2$-norm, which 
+
+To measure how close the NN solution is to the manufactured solution one can measure different types of errors.
+In this study we will most commonly use the $L^2$ and $H^1$ errors. 
+$L^2$ is also commonly referred to as the euclidean norm and is defined by.
+\begin{equation}
+\|x\|_{L^2(\Omega)} = \left(\sum^D_{i=0}x_i^2\right)^{1/2}
+\end{equation}

@@ -1,14 +1,14 @@
-In this subsection, the results from the BC penalty study are presented.
+The results from the boundary penalty study showcases how the models behave for different values of the boundary penalty weight $\beta$ for dimensions $D = 2,10,50,100$. The results show that PINNs are less responsive to changing $\beta$ than the Deep Ritz networks which showed an increase in performance with growing $\beta$, up to a rough limit of $\beta=10^2$ \figref{error_beta}.
 \begin{figure}[!h]
   \centering
   \includegraphics{varying_beta_study/error_vs_beta.pdf}
-  \label{fig:beta_study_errors}
-  \caption{Plot of the final error as a function of the penalty parameter $\beta$.}
+  \label{fig:error_beta}
+  \caption{The plot showcases the performance---measured in $L^2$ (top row) and $H^1$ (bottom row) errors---of MLPs trained with identical architectures for different boundary penalty weights $\beta$ (x-axis). The MLPs where trained for different input dimensions (columns) where $D = 2,5,50,100$.}
 \end{figure}
 
 \begin{figure}[!h]
   \centering
   \includegraphics{varying_beta_study/error_vs_dimension.pdf}
   \label{fig:beta_error_dim}
-  \caption{The final error of the models as a function of the dimension for different values of BC penalty parameter $\beta$.}
+  \caption{The plot showcases the performance---measured in $L^2$ (top row) and $H^1$ (bottom row) errors---of Deep Ritz (left column) and  PINN (right column) trained for different input dimensions (x-axis). Each curve represents a different value of the boundary penalty weight $\beta$. Except the loss functions, the architecture behind each NN is the same. The figure showcases the same results as \figref{error_beta} visualized in a different way.}
 \end{figure}
