@@ -11,8 +11,14 @@
 % A frequently used norm in the context of PDEs is the $L^2$-norm, which 
 
 To measure how close the NN solution is to the manufactured solution one can measure different types of errors.
-In this study we will most commonly use the $L^2$ and $H^1$ errors. 
-$L^2$ is also commonly referred to as the euclidean norm and is defined by.
+In this study we will mainly use the $L^2$ and $H^1$ errors. 
+$L^2$ is also commonly referred to as the euclidean norm and is defined by 
 \begin{equation}
-\|x\|_{L^2(\Omega)} = \left(\sum^D_{i=0}x_i^2\right)^{1/2}
+\|f\|_{L^2(\Omega)} = \left(\int_{\Omega} |f|^2\, dx \right)^{1/2}
 \end{equation}
+And only measures the euclidean length of $f$.
+The $H^1$ norm is defined by
+\begin{equation}
+    \|f\|_{H^1(\Omega)} = \left(\int_\Omega |f|^2+|\nabla f|^2\, dx \right)^{1/2} =\left(\|f\|_{L^2(\Omega)}^2 + \|\nabla f\|_{L^2(\Omega)}^2\right)^{1/2}
+\end{equation}
+and also considers the the gradient of $f$.
