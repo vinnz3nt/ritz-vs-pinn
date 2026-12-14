@@ -1,7 +1,14 @@
-In this section you summarize the results and try to offer ideas on
-directions for future investigatons. Try to put the investigations
-made in the report in a larger perspective: what was the main outcome?
-\DO{Take into consideration how long your report in total is and how
-  long the conclusion should be relative to that. If you write
-  multiple pages including a lot of detail, 1--2 sentences for the
-  conclusion are not enough.}
+% In this section you summarize the results and try to offer ideas on
+% directions for future investigatons. Try to put the investigations
+% made in the report in a larger perspective: what was the main outcome?
+% \DO{Take into consideration how long your report in total is and how
+%   long the conclusion should be relative to that. If you write
+%   multiple pages including a lot of detail, 1--2 sentences for the
+%   conclusion are not enough.}
+
+From the experiments performed in this report, some conclusions are possible to draw. The first is that in lower dimensions, meaning $d=1\to50$, PINNs reach a smaller error than Deep Ritz given
+enough time. But for higher dimension the error difference between the methods become smaller and there is no significant difference. But the time used to reach the these errors at high dimension are
+substantially different. Deep Ritz is both faster when is comes to total training time and reach a low error faster than PINNs for all dimension exepect for $d=1$. But 
+at dimension $d=1$ finite difference are already fast therefore these methods are not as useful at that dimension. Based on these results PINNs are the obivuous choice if 
+the priority is the smallest possible error in dimension $d\leq50$ and the time is not of great importance. If time if of great importance then Deep Ritz is tha prefrable option in dimension $d\leq50$.
+For dimension $d\geq50$ Deep Ritz is the obivuous option in both criteria because the error reach is similar but Deep Ritz magnitudes faster than PINNs.
