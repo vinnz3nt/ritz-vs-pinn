@@ -19,8 +19,3 @@ choosing a solution to the Poisson equation and then deriving the corresponding 
 this project is the relative $L^2$ and $H^1$ error. These error measurements where used both to track the error during training and 
 to compare the final results of the two methods. The relative $L^2$ and $H^1$ error are defined as the L2 respectively H1 norm of
 the error between the predicted solution and the exact solution, diveded by the $L^2$ respectively $H^1$ norm of the exact solution.
-
-Furthermore, the report studies the memory usage of the standard finite difference method when solving the Poisson equation. The 
-reason was to motivate the usage of monte carlo integration. To study the memory usage, the peak memory usage was measured when defining the second order
-derivative operator in for different number of dimension and grid points. This was done for different dimensions and then the grid points where increased
-until the peak memory usage became too high and the program crashed. Then the max usage before crash was stored for analysis and plotting. 

@@ -129,54 +129,41 @@ anchorcolor=red]{hyperref}
 
 % ******************************************************************
 
-\section{Background}
-\input{sections/Theory/theory}
+\section{Problem Background}
+\input{sections/problem-background/theory}
 
 \subsection{Multi-Layer Perceptron}
-\input{sections/Theory/mlp}
+\input{sections/problem-background/mlp}
 
 \subsection{PDEs and Normed spaces}
-\input{sections/Theory/normed-spaces}
-
-\subsection{Deep Ritz Method}\label{subsec: Deep Ritz loss}
-\input{sections/Theory/deep-ritz}
-
-\subsection{Physics-informed neural networks}\label{subsec: PINN loss}
-\input{sections/Theory/pinns}
-
-% \subsubsection{Too small details}
-% \input{sections/Theory/too small details}
-
+\input{sections/problem-background/normed-spaces}
 
 % ******************************************************************
 
-\section{Methods}
-\label{sec:methods}
+\section{Numerical Methods}
+\label{sec:numerical methods}
 
-\input{sections/Method/method}
-\subsection{BC penalty study}
-\input{sections/Method/beta-study}
+\subsection{Deep Ritz}\label{subsec: Deep Ritz method}
+\input{sections/numerical-methods/deep-ritz}
 
-\subsection{Fine-grained study of dimensional scaling}
-\input{sections/Method/granular_dimensional_scaling}
+\subsection{Physics-informed neural networks}\label{method}
+\input{sections/numerical-methods/pinns}
 
 % ******************************************************************
 
-\section{Results}
-\label{sec:results}
-\input{sections/Results/results}
+\section{Numerical Experiments}
 
 \subsection{Memory study}
-\input{sections/Results/mem_study}
+\input{sections/numerical-experiments/mem-study}
 
 \subsection{Beta Study}
-\input{sections/Results/beta_study}
+\input{sections/numerical-experiments/beta-study}
 
 \subsection{Scaling study}
-\input{sections/Results/scaling_study}
+\input{sections/numerical-experiments/scaling_study}
 
 \subsection{Training time study}
-\input{sections/Results/cost}
+\input{sections/numerical-experiments/cost}
 \newpage
 
 % ******************************************************************
@@ -184,7 +171,7 @@ anchorcolor=red]{hyperref}
 % *** it looks nicer if the final conclusion is not mixed with figures
 % belonging to other sections, so sometimes either one of \clearpage
 % or \cleardoublepage is needed
-\section{Discussion}
+\section{Discussion of Results}
 \label{sec:discussion}
 \input{sections/Discussion/discussion_main}
 
