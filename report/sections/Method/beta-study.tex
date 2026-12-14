@@ -1,6 +1,6 @@
 Multiple studies where performed to examine the behaviour of NN-based PDE solvers for increasing dimensions.
 
-As aforementioned in (INSERT SEC REF) the boundary conditions were enforced weakly by a penalty term with coefficient $\beta$. 
+As aforementioned in \ref{subsec: Deep Ritz loss} and \ref{subsec: PINN loss}, the boundary conditions were enforced weakly by a penalty term with coefficient $\beta$. 
 A study was performed to investigate how the penalty coefficient affects the training for different dimensions.
 The study swept over values of $\beta$ logarithmically ranging from $10^0$ to $10^4$, each explored for dimensions $d=2,10,50,100$. 
 As the sample points were randomly initialized from a uniform distribution the results where averaged over five runs to mitigate the stochastic variability of the results. 
