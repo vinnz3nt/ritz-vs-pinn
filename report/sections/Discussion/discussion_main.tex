@@ -25,4 +25,7 @@ compare more than just error measurements. When using neural networks to solve a
 In Figure \ref{fig:eurika_average_training_time} it is clear to see that Deep Ritz is magnitudes faster than PINNs for most dimensions. Remarkably the training time for Deep Ritz does not 
 substantially change over the dimensions. Its stays at around $10$s for all dimensions which is quite impressive when comparing to PINNs, which take several minutes to train at high dimensions. 
 Futhermore, in Figure \ref{fig:H1_elapsed_time} and \ref{fig:L2_elapsed_time} show how the error changes as a function of elapsed training time. Agian reinforce that Deep Ritz is much quicker, but the figures also
-show that Deep Ritz reaches a lower error faster than PINNs for all dimensions execpt $d=1$.
+show that Deep Ritz reaches a lower error faster than PINNs for all dimensions execpt $d=1$. To understand why Deep Ritz has such a much faster traning time than PINNs one needs to study the loss functions.
+When evaluating the loss function, which is calculated each epoch, the Deep Ritz method must calculate the gradient and PINNs must calculate the hessian in that step. The hessian is much more 
+computationally heavy than the gradient to calculate. PINNs need for a heavier calculation makes the computation slower in time, this explains why the training time is slower for PINNs.
+The this computational difference not directly explain why PINNs are more dimensionally dependent than Deep Ritz. Well atleast not directly?
