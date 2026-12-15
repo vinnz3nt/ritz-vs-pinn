@@ -1,13 +1,8 @@
-\blabla{In this section we will introduce the two main methods
-  investigated} \DO{Remember to introduce the contents of all
-  sections, if however short.}  Please consider to select a better
-section heading than ``methods'' which is rather generic! 
-
 In this section we introduce the main methods investigated in this report. As explained in the introduction, 
 the focus of the report is to compare the performance between the Deep Ritz method and the PINN:s when solving high dimensional PDE:s.
 In this report we only work with the Poisson equation, with Dirichlet boundary conditions. The process of approximating the solution
 of the PDE is done by training a neural network that minimizes the loss function. Therefore the first task to complete is to define the
-loss functions of the two methods, which is done using the JAX library. For the purpose of conserving memory, the loss function integrals
+loss functions of the two methods, which is done using the JAX library \cite{Jax_py}. For the purpose of conserving memory, the loss function integrals
 are approximated using Monte Carlo integration. This is important because the loss function is evaluated every epoch during training.
 The monte carlo sampling is performed by spliting the samples into two parts, one sampling for the interior points and one for the boundary points.
 For the interior points, the samples are drawn from a uniform distribution over the hypercube, where the bounds of the domain are restricted to

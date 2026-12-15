@@ -1,5 +1,15 @@
 \label{sec:theory}
-
+This project focuses on the Poisson equation which is a eliptic PDE that is applicable in many areas of science. Furthermore, we only focus the stationary state solution that satisfy dirichlet boundary conditions.
+The Poisson equation is relatively more simple to solve than other PDE, because this project does not primarly focus on solving PDEs but rather focuses on the performance of Deep Ritz and PINNs it was therefore a good choice.
+\\ \\
+The Poisson equation has the following form:
+\begin{align}
+    -\Delta u &= f && \text{in } \Omega \\
+    u         &= g && \text{on } \partial\Omega
+\end{align}
+\\ \\
+Due to the goal of comparing the two different methods the report works with manufactured solutions. This is a method where one chooses the a suitable u form the begining and then derives the forcing function $f$ and the boundary condition.
+Within the bounds of this project manufactured solutions are a very good choice to work with because it makes it possible to direct compare the solutions of the methods to the true answer creating a fair comparision between the m
 % \blabla{The main theory stems from the observation that} \DO{All
 %   sections should start with a short introductory sentence or
 %   paragraph explaining what the section will provide.} Please consider
