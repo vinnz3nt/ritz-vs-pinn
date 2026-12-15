@@ -1,4 +1,10 @@
 In this subsection, the results from the scaling studies are presented.
+\\ \\ 
+%Förklaring av första scaling studien:
+Figure \ref{fig:averageing_N1024}, can be viewed as a first rough scaling study. The figure was developed by training 5 consequtive networks initialized with different random-keys. This was done for each
+method for every dimension. During training the loss function was calculated using $N=1024$ sampling point for both the interior and the boundary, the boundary weight was set to $\beta = 100$. 
+The learning rate of the Adam optimizer was set to $lr = 10^-3$ and the hyperparameters to the default values as per the \texttt{optax.adam} package\cite{optaxadam}. 
+Because of the smaller number of different dimension this study was run locally. The result in Figure \ref{fig:averageing_N1024} was produced by calculating the error per seed, method and dimension then the average error was taken over the seeds.
 
 \begin{figure}[!h]
   \centering
@@ -14,7 +20,7 @@ The study was limited to their free tier which gives access to Google TPU \texti
 The model architecture was kept constant throughout the entire run, a MLP with three hidden layers of size $100$ and the sigmoid activation function. 
 The run swept $d={1,5,10,15\dots, 150}$ averaging over three different seeds to reduce stochasticity in the results. 
 Each training instance saw $10^4$ epochs each with $2048$ points sampled in the interior and on the boundary. 
-The boundary penalty weight was chosen to be $\beta= 500$ and the learning rate of the Adam optmizer was set to $10^{-3}$ and the rest of the Adam hyperparameters was set to the default value as per the \texttt{optax.adam} package\cite{optaxadam}. 
+The boundary penalty weight was chosen to be $\beta= 500$ and the learning rate of the Adam optmizer was set to $10^{-3}$ and the rest of the Adam hyperparameters was set to the default values as per the \texttt{optax.adam} package\cite{optaxadam}. 
 
 \begin{figure}[!h]
   \centering
