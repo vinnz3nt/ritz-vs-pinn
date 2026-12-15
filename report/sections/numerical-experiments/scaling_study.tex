@@ -1,3 +1,12 @@
+In this subsection, the results from the scaling studies are presented.
+
+\begin{figure}[!h]
+  \centering
+  \includegraphics{scaling_study_N1024/final_error.pdf}
+  \label{fig:averageing_N1024}
+  \caption{Average final error for five different runs for dimensions $d=2,5,10,20,50,100$, with $N=1024$ interior and boundary points.}
+\end{figure}
+
 To get a detailed veiw of what happens with the residual and performance as the dimension scales a more fine-grained study was performed.
 The main constraint a study of this scale is the access to computational resources. 
 The run was therefore performed on free-of-charge compute resources provided by Google via their cloud-based Jupyter Notebook service \textit{Google Colab} \cite{googlecolab}. 
@@ -6,14 +15,6 @@ The model architecture was kept constant throughout the entire run, a MLP with t
 The run swept $d={1,5,10,15\dots, 150}$ averaging over three different seeds to reduce stochasticity in the results. 
 Each training instance saw $10^4$ epochs each with $2048$ points sampled in the interior and on the boundary. 
 The boundary penalty weight was chosen to be $\beta= 500$ and the learning rate of the Adam optmizer was set to $10^{-3}$ and the rest of the Adam hyperparameters was set to the default value as per the \texttt{optax.adam} package\cite{optaxadam}. 
-
-In this subsection, the results from the scaling studies are presented.
-\begin{figure}[!h]
-  \centering
-  \includegraphics{scaling_study_N1024/final_error.pdf}
-  \label{fig:averageing_N1024}
-  \caption{Average final error for five different runs for dimensions $d=2,5,10,20,50,100$, with $N=1024$ interior and boundary points.}
-\end{figure}
 
 \begin{figure}[!h]
   \centering
