@@ -4,7 +4,7 @@ In this subsection the results from the cost study are presented. Here we have m
 Both measuring the time for total training time with dimension scaling and measuring the elapsed time bevs the error. 
 
 %Lägg till beskrivning eurika time thing
-The time for total training time per dimension and method was measured using \texttt{time} from the package \cite{time}. The measurement was taken from the start of training until all iteration had been completed.
+The time for total training time per dimension and method was measured using \texttt{time} from the package \cite{time}, see Figure \ref{fig:eurika_average_training_time}. The measurement was taken from the start of training until all iteration had been completed.
 \begin{figure}[!h]
   \centering
   \includegraphics{eureka_unified/training_time.pdf}
@@ -13,7 +13,7 @@ The time for total training time per dimension and method was measured using \te
 \end{figure}
 
 %Lägg till beskriving om hur vi gjorde mätningen
-When measuring the elapsed training time \texttt{time.perf_counter} from the package \cite{time} was used. The elapsed time was measured by timing each epoch and than adding the current epochs time to the previous epochs time and then storing the elasped time at each epoch as well as storing the errors at that epoch.
+When measuring the elapsed training time \texttt{time.perf\_counter} from the package \cite{time} was used. The elapsed time was measured by timing each epoch and than adding the current epochs time to the previous epochs time and then storing the elasped time at each epoch as well as storing the errors at that epoch.
 \begin{figure}[!h]
   \centering
   \includegraphics{iteration_vs_error/H1_vs_time.pdf}
