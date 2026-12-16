@@ -1,7 +1,7 @@
 \begin{table}[!ht]
   \centering
   \begin{tabular}{c r }
-    dim & memory (MB) \\
+    D & memory (MB) \\
     \hline
     2 & 0.055 \\
     3 & 0.526 \\
@@ -13,7 +13,27 @@
   \caption{Memory demand for building second order finite difference Laplacian using \texttt{scipy.sparse} for $n=14$.}
   \label{tab:results}
 \end{table} 
-If the data is estimated to be logarithmic, which is motivated by \figref{memory_study} we can perform a least square estimation of the slope and intercept to estimate memory demand for higher dimensions.
-The linear approximation has and intercept of
+If the data is estimated to be logarithmic, which is well motivated by \figref{memory_study} we can perform a least square estimation of the slope and intercept to infer the memory demand for higher dimensions.
+\begin{lstlisting}[language = Python, label = LS, caption = Code that produces least square est. of coefficients.]
+import numpy as np
+
+D = np.array([2, 3, 4, 5, 6])
+mem = np.array([0.055, 0.526, 8.983, 149.377, 2484.829])
+
+log_mem = np.log10(mem)
+
+A = np.column_stack([np.ones(len(D)), D])
+
+coeff, *_ = np.linalg.lstsq(A, log_mem, rcond=None)
+intercept, slope = coeff
+
+print(f"intercept = {intercept:.3f}")
+print(f"slope     = {slope:.3f} decades/dim  (x{10**slope:.2f} per dim)")
+
+""" Output: 
+intercept = -3.708
+slope     = 1.176 decades/dim  (x15.01 per dim)
+"""
+\end{lstlisting}
 
 
